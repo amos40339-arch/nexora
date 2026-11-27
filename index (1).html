@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nexora — Amos Praise | Web, App & Shopify Developer</title>
+<meta name="description" content="Nexora (Amos Praise) is a software engineer building websites, web apps, mobile apps and Shopify stores. Creator of GPI and other platforms. Based in Nigeria, working worldwide.">
+<meta name="theme-color" content="#07080b">
+<meta property="og:title" content="Nexora — Software Engineer & Web Developer">
+<meta property="og:description" content="Websites, web apps, mobile apps and Shopify stores built to perform. WhatsApp Nexora: +234 901 763 7013.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6ff3d'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='19' text-anchor='middle' fill='%230b0d06'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b;--bg-2:#0c0e13;--card:#10131a;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.15);
+  --text:#eef0f4;--muted:#8d94a5;
+  --accent:#c6ff3d;--accent-ink:#0b0d06;--accent-soft:rgba(198,255,61,.12);
+  --radius:20px;--max:1180px;
+  --display:'Syne',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --bar-h:0px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:var(--bar-h)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(520px 380px at 90% -5%,rgba(198,255,61,.11),transparent 70%),
+             radial-gradient(460px 460px at -15% 35%,rgba(92,110,255,.08),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 60%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 60%)}
+main,header,footer{position:relative;z-index:1}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
+.nav.scrolled{background:rgba(7,8,11,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1rem}
+.nav-links{display:none;gap:34px;font-size:.92rem;color:var(--muted)}
+.nav-links a{transition:color .2s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);border-radius:2px}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:1px solid var(--line-2);border-radius:12px;display:grid;place-items:center}
+.burger span{display:block;width:18px;height:2px;background:var(--text);position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.open span{background:transparent}
+.burger.open span::before{top:0;transform:rotate(45deg)}
+.burger.open span::after{top:0;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;padding:calc(88px + env(safe-area-inset-top)) 16px 32px;background:var(--bg);z-index:49;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a.ml{font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.02em;padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;transform:translateY(14px);opacity:0;transition:.45s cubic-bezier(.2,.7,.2,1)}
+.mobile-menu a.ml small{font-family:var(--mono);font-size:.75rem;color:var(--muted);font-weight:400}
+.mobile-menu.open a.ml{transform:none;opacity:1}
+.mobile-menu.open a.ml:nth-child(2){transition-delay:.05s}.mobile-menu.open a.ml:nth-child(3){transition-delay:.1s}.mobile-menu.open a.ml:nth-child(4){transition-delay:.15s}.mobile-menu.open a.ml:nth-child(5){transition-delay:.2s}
+.mm-foot{margin-top:auto;display:grid;gap:10px}
+.mm-foot .btn{justify-content:center}
+@media(min-width:900px){.nav-links,.nav-cta{display:flex}.burger,.mobile-menu{display:none}.nav-in{height:72px}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;min-height:50px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(198,255,61,.55)}
+.btn-primary:active{transform:scale(.97)}
+.btn-ghost{border:1px solid var(--line-2)}
+.btn-ghost:hover{background:rgba(255,255,255,.05)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* HERO */
+.hero{padding:112px 0 56px}
+.hero-grid{display:grid;gap:44px}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.74rem;color:var(--muted);border:1px solid var(--line-2);padding:7px 13px;border-radius:999px;margin-bottom:22px;background:rgba(7,8,11,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,255,61,.6)}70%{box-shadow:0 0 0 10px rgba(198,255,61,0)}100%{box-shadow:0 0 0 0 rgba(198,255,61,0)}}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.55rem,11.5vw,6rem);line-height:.98;letter-spacing:-.04em;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 .outline{-webkit-text-stroke:1.5px var(--text);color:transparent}
+.hero p.lead{font-size:clamp(1rem,3.6vw,1.18rem);color:var(--muted);max-width:560px;margin-bottom:30px}
+.hero p.lead strong{color:var(--text);font-weight:500}
+.hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.hero-actions .btn{justify-content:center}
+@media(min-width:480px){.hero-actions{display:flex;flex-wrap:wrap}}
+
+/* TERMINAL */
+.term{background:#0a0c11;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(198,255,61,.04);font-family:var(--mono);font-size:.8rem}
+.term-top{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.term-top i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.term-top i:nth-child(2){background:#febc2e}.term-top i:nth-child(3){background:#28c840}
+.term-top span{margin-left:auto;color:var(--muted);font-size:.7rem}
+.term-body{padding:18px 16px 20px;min-height:258px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+.t-p{color:var(--accent)}.t-m{color:var(--muted)}.t-ok{color:#28c840}.t-w{color:var(--text)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.hero-meta{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.hero-meta div{background:var(--bg);padding:16px}
+.hero-meta span{display:block;font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.hero-meta b{font-weight:600;font-size:.92rem}
+@media(min-width:768px){.hero{padding:150px 0 80px}.hero-meta{grid-template-columns:repeat(4,1fr)}.hero-meta div{padding:20px}.term{font-size:.86rem}}
+@media(min-width:1000px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg-2)}
+.marquee-track{display:flex;width:max-content;animation:scroll 34s linear infinite}
+.marquee-track span{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--muted);display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap}
+.marquee-track span::after{content:"✦";color:var(--accent);font-size:.85rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(min-width:768px){.marquee{padding:22px 0}.marquee-track span{font-size:1.4rem;gap:48px;padding-right:48px}}
+
+/* SECTIONS */
+section{padding:72px 0}
+@media(min-width:768px){section{padding:120px 0}}
+.eyebrow{font-family:var(--mono);font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;display:block}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(1.95rem,8vw,3.6rem);line-height:1.03;letter-spacing:-.035em;max-width:780px}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.sec-head p{color:var(--muted);max-width:460px}
+@media(min-width:900px){.sec-head{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-bottom:56px}}
+
+/* SPOTLIGHT CARDS */
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.09),transparent 60%)}
+@media(hover:hover){.spot:hover::before{opacity:1}}
+
+/* SERVICES — swipe on mobile, grid on desktop */
+.services{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.services::-webkit-scrollbar{display:none}
+.svc{flex:0 0 84%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
+.svc:hover{border-color:rgba(198,255,61,.35)}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.svc-num{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.svc-ico{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.svc-ico svg{width:22px;height:22px}
+.svc h3{font-family:var(--display);font-size:1.3rem;font-weight:700;margin:26px 0 8px;letter-spacing:-.01em}
+.svc p{color:var(--muted);font-size:.94rem}
+.svc ul{list-style:none;margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:7px}
+.svc li{font-family:var(--mono);font-size:.7rem;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted)}
+.swipe-ui{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:999px;background:var(--line-2);transition:width .3s,background .3s}
+.dots i.on{width:22px;background:var(--accent)}
+.swipe-hint{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+@media(min-width:640px){.svc{flex-basis:46%}}
+@media(min-width:900px){
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:visible;margin:0;padding:0}
+  .svc{padding:30px}.svc:hover{transform:translateY(-4px)}
+  .swipe-ui{display:none}
+}
+
+/* WORK */
+.work{display:grid;gap:14px}
+@media(min-width:900px){.work{grid-template-columns:1.25fr 1fr;gap:16px}}
+.project{border-radius:var(--radius);border:1px solid var(--line);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.project-visual{aspect-ratio:4/3;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(150deg,#161d0f 0%,#0c0f14 65%)}
+@media(min-width:640px){.project-visual{aspect-ratio:16/10}}
+.mock{position:absolute;inset:14% 8% -12% 8%;background:#0a0c10;border:1px solid var(--line-2);border-radius:12px;padding:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.project:hover .mock{transform:translateY(-8px)}
+.mock-bar{display:flex;gap:6px;margin-bottom:16px}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.mock-row{height:10px;border-radius:5px;background:rgba(255,255,255,.06);margin-bottom:10px}
+.mock-row.a{width:45%;background:var(--accent);opacity:.85;height:14px}
+.mock-row.b{width:80%}.mock-row.c{width:62%}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.mock-grid div{aspect-ratio:1.3;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.project-big{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,22vw,8rem);position:absolute;right:5%;bottom:-8%;color:var(--accent);opacity:.13;letter-spacing:-.05em;line-height:1}
+.project-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.project-tag{font-family:var(--mono);font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+.project h3{font-family:var(--display);font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.project p{color:var(--muted);font-size:.95rem}
+.project-side{display:grid;gap:14px}
+.mini{border-radius:var(--radius);border:1px solid var(--line);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:10px}
+.mini h4{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+.mini p{color:var(--muted);font-size:.94rem}
+.mini.cta{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mini.cta .project-tag{color:var(--accent-ink);opacity:.6}
+.mini.cta p{color:rgba(11,13,6,.75)}
+.mini.cta .btn{background:var(--accent-ink);color:var(--accent);align-self:flex-start;margin-top:6px}
+
+/* PROCESS */
+.process{display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.step-n{font-family:var(--display);font-size:2.2rem;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(198,255,61,.55);line-height:1;grid-row:span 2}
+.step h3{font-family:var(--display);font-size:1.15rem;font-weight:700}
+.step p{color:var(--muted);font-size:.93rem}
+@media(min-width:768px){.process{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.process{grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .step{border:none;border-radius:0;background:var(--bg);display:block;padding:32px 26px}.step-n{font-size:3rem;margin-bottom:20px}.step h3{margin-bottom:8px}}
+
+/* WHY */
+.why{display:grid;gap:32px}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;gap:80px;align-items:start}}
+.why-list{display:flex;flex-direction:column}
+.why-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.why-item:first-child{border-top:1px solid var(--line)}
+.why-item .ck{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.why-item .ck svg{width:16px;height:16px}
+.why-item h4{font-weight:600;margin-bottom:3px}
+.why-item p{color:var(--muted);font-size:.93rem}
+.why-intro p{color:var(--muted);margin-top:18px;font-size:1.04rem}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .3s}
+.faq details[open]{border-color:rgba(198,255,61,.3)}
+.faq summary{list-style:none;cursor:pointer;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex-shrink:0;transition:transform .3s,background .3s,color .3s}
+.faq summary .pm svg{width:14px;height:14px}
+.faq details[open] .pm{transform:rotate(45deg);background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.faq .ans{padding:0 20px 20px;color:var(--muted);font-size:.95rem}
+
+/* CONTACT */
+.contact{background:var(--bg-2);border-top:1px solid var(--line)}
+.contact-grid{display:grid;gap:36px}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.big-phone{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,8vw,3rem);letter-spacing:-.02em;display:inline-block;margin:22px 0 8px;border-bottom:2px solid var(--accent);line-height:1.15}
+.contact-left p{color:var(--muted)}
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.channels .btn{justify-content:center}
+@media(min-width:480px){.channels{display:flex}}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+label{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;width:100%;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238d94a5' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea{resize:vertical;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.err{border-color:#ff5d5d!important}
+.row2{display:grid;gap:14px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}form{padding:28px}}
+form .btn{justify-content:center;width:100%}
+.form-note{font-size:.76rem;color:var(--muted);text-align:center}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:32px 0}
+.foot{display:flex;flex-direction:column;gap:14px;align-items:flex-start;color:var(--muted);font-size:.86rem}
+@media(min-width:768px){.foot{flex-direction:row;justify-content:space-between;align-items:center}}
+
+/* MOBILE ACTION BAR */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,8,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mbar.show{transform:none}
+.mbar .btn{justify-content:center;padding:13px 16px;min-height:48px}
+.wa-float{display:none}
+@media(min-width:900px){
+  .mbar{display:none}
+  .wa-float{position:fixed;right:24px;bottom:24px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:28px;height:28px;color:#fff}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Nexora home"><span class="logo-mark">N</span>Nexora</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://wa.me/2349017637013?text=Hi%20Nexora%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-primary nav-cta">Start a project</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a class="ml" href="#services">Services <small>01</small></a>
+  <a class="ml" href="#work">Work <small>02</small></a>
+  <a class="ml" href="#process">Process <small>03</small></a>
+  <a class="ml" href="#faq">FAQ <small>04</small></a>
+  <a class="ml" href="#contact">Contact <small>05</small></a>
+  <div class="mm-foot">
+    <a href="https://wa.me/2349017637013?text=Hi%20Nexora%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-primary"><svg><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+    <a href="tel:+2349017637013" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>+234 901 763 7013</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="status reveal"><span class="dot"></span>Available for new projects</div>
+          <h1 class="reveal">I build the <em>platforms</em> businesses <span class="outline">run on.</span></h1>
+          <p class="lead reveal">I'm <strong>Amos Praise</strong>, known as <strong>Nexora</strong>. Software engineer building websites, web apps, mobile apps and Shopify stores that load fast, look sharp and make money for the people who own them.</p>
+          <div class="hero-actions reveal">
+            <a href="https://wa.me/2349017637013?text=Hi%20Nexora%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-primary"><svg><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+            <a href="#work" class="btn btn-ghost">See my work<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="term reveal" aria-label="Terminal showing a Nexora project build">
+          <div class="term-top"><i></i><i></i><i></i><span>nexora — zsh</span></div>
+          <div class="term-body" id="term"></div>
+        </div>
+      </div>
+
+      <div class="hero-meta reveal">
+        <div><span>Role</span><b>Software Engineer</b></div>
+        <div><span>Focus</span><b>Web · Mobile · Shopify</b></div>
+        <div><span>Based in</span><b>Nigeria</b></div>
+        <div><span>Clients</span><b>Worldwide</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Websites</span><span>Web Apps</span><span>Mobile Apps</span><span>Shopify Stores</span><span>Dashboards</span><span>APIs</span><span>E-commerce</span><span>Landing Pages</span>
+      <span>Websites</span><span>Web Apps</span><span>Mobile Apps</span><span>Shopify Stores</span><span>Dashboards</span><span>APIs</span><span>E-commerce</span><span>Landing Pages</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow reveal">// What I build</span>
+          <h2 class="h2 reveal">Everything your business needs to live online.</h2>
+        </div>
+        <p class="reveal">One developer, end to end: from the first sketch to launch day and beyond. No hand-offs, no excuses.</p>
+      </div>
+
+      <div class="services" id="services-track">
+        <article class="svc spot">
+          <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></div><span class="svc-num">01</span></div>
+          <h3>Website Development</h3>
+          <p>Business sites, portfolios and landing pages built to turn visitors into paying customers, fast on every phone.</p>
+          <ul><li>Responsive</li><li>SEO-ready</li><li>Fast load</li></ul>
+        </article>
+        <article class="svc spot">
+          <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div><span class="svc-num">02</span></div>
+          <h3>Web Applications</h3>
+          <p>Full platforms with user accounts, dashboards, payments and admin panels, built to handle real users and real money.</p>
+          <ul><li>Auth</li><li>Payments</li><li>Admin panels</li></ul>
+        </article>
+        <article class="svc spot">
+          <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><span class="svc-num">03</span></div>
+          <h3>Mobile Apps</h3>
+          <p>Android and iOS apps that feel native, sync with your backend and keep your customers coming back.</p>
+          <ul><li>Android</li><li>iOS</li><li>Cross-platform</li></ul>
+        </article>
+        <article class="svc spot">
+          <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><span class="svc-num">04</span></div>
+          <h3>Shopify Stores</h3>
+          <p>Store setup, custom themes, product uploads and checkout tuning, so you start selling instead of configuring.</p>
+          <ul><li>Custom themes</li><li>Store setup</li><li>Apps</li></ul>
+        </article>
+        <article class="svc spot">
+          <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div><span class="svc-num">05</span></div>
+          <h3>Software Engineering</h3>
+          <p>Custom systems, APIs, integrations and automations for problems an off-the-shelf tool can't solve.</p>
+          <ul><li>APIs</li><li>Integrations</li><li>Automation</li></ul>
+        </article>
+        <article class="svc spot">
+          <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><span class="svc-num">06</span></div>
+          <h3>Redesign & Maintenance</h3>
+          <p>Old, slow or broken site? I rebuild it, fix it and keep it running with updates, backups and support.</p>
+          <ul><li>Speed fixes</li><li>Bug fixes</li><li>Support</li></ul>
+        </article>
+      </div>
+      <div class="swipe-ui"><div class="dots" id="dots"></div><span class="swipe-hint">Swipe →</span></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow reveal">// Selected work</span>
+          <h2 class="h2 reveal">Platforms I've built and shipped.</h2>
+        </div>
+        <p class="reveal">From idea to live product. Full case studies and live demos available on request.</p>
+      </div>
+
+      <div class="work">
+        <article class="project spot reveal">
+          <div class="project-visual">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-row a"></div>
+              <div class="mock-row b"></div>
+              <div class="mock-row c"></div>
+              <div class="mock-grid"><div></div><div></div><div></div></div>
+            </div>
+            <div class="project-big">GPI</div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">Featured platform</span>
+            <h3>GPI</h3>
+            <p>A full platform designed, engineered and launched by Nexora, from the interface and user flows to the backend that powers it.</p>
+          </div>
+        </article>
+
+        <div class="project-side">
+          <article class="mini spot reveal">
+            <span class="project-tag">More platforms</span>
+            <h4>Many more in production</h4>
+            <p>Web apps, business websites and online stores built for clients across different industries. Ask for the full portfolio on WhatsApp.</p>
+          </article>
+          <article class="mini cta reveal">
+            <span class="project-tag">Your turn</span>
+            <h4>Your platform could be next.</h4>
+            <p>Tell me what you want to build. I'll tell you how I'd build it, how long it takes and what it costs.</p>
+            <a href="https://wa.me/2349017637013?text=Hi%20Nexora%2C%20I%20want%20to%20build%20a%20platform." target="_blank" rel="noopener" class="btn">Let's talk<svg><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow reveal">// How I work</span>
+          <h2 class="h2 reveal">Clear steps. No surprises.</h2>
+        </div>
+      </div>
+      <div class="process">
+        <div class="step reveal"><div class="step-n">01</div><h3>Discovery</h3><p>We talk through your goals, audience and budget. You get a clear scope and timeline before work starts.</p></div>
+        <div class="step reveal"><div class="step-n">02</div><h3>Design</h3><p>I design the look and the user flow. You review and request changes until it feels right.</p></div>
+        <div class="step reveal"><div class="step-n">03</div><h3>Build</h3><p>Clean, tested code. You see progress as it happens, not just at the end.</p></div>
+        <div class="step reveal"><div class="step-n">04</div><h3>Launch & Support</h3><p>I deploy it, connect your domain and stay on hand after launch to fix and improve.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section style="padding-top:0">
+    <div class="wrap why">
+      <div class="why-intro">
+        <span class="eyebrow reveal">// Why Nexora</span>
+        <h2 class="h2 reveal">You deal with the person writing the code.</h2>
+        <p class="reveal">No agency middlemen, no account managers passing messages. You message me directly, and I build it.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h4>Mobile-first, always</h4><p>Most of your customers are on their phones. Every build starts there.</p></div></div>
+        <div class="why-item reveal"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h4>Built to scale</h4><p>Platforms engineered to grow with your users instead of breaking under them.</p></div></div>
+        <div class="why-item reveal"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h4>Direct communication</h4><p>Updates on WhatsApp, straight answers and realistic deadlines.</p></div></div>
+        <div class="why-item reveal"><span class="ck"><svg><use href="#i-check"/></svg></span><div><h4>Full ownership</h4><p>When it's done, the code, domain and accounts are yours.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow reveal">// FAQ</span>
+          <h2 class="h2 reveal">Questions clients ask first.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>How long does a project take?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans">It depends on scope. A business website is usually a matter of weeks; a full platform or mobile app takes longer. You get an exact timeline after our first conversation, before any work starts.</div></details>
+        <details class="reveal"><summary>How much does it cost?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans">Every project is priced on what it needs, not a fixed package. Send me what you want to build on WhatsApp and I'll come back with a clear quote, with no hidden extras.</div></details>
+        <details class="reveal"><summary>How does payment work?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans">Payment terms are agreed in writing before work begins: typically a deposit to start and the balance at launch. Larger platforms can be split into milestones.</div></details>
+        <details class="reveal"><summary>Will I own the website or app?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans">Yes. Once the project is paid for, the code, domain, hosting and admin access are all in your name.</div></details>
+        <details class="reveal"><summary>Do you work with clients outside Nigeria?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans">Yes. Everything runs remotely over WhatsApp, calls and shared progress links, so location doesn't matter.</div></details>
+        <details class="reveal"><summary>What happens after launch?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans">I stay available to fix issues and make improvements. Ongoing maintenance, updates and new features can be arranged as a monthly plan.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-left">
+        <span class="eyebrow reveal">// Contact</span>
+        <h2 class="h2 reveal">Got a project? Let's build it.</h2>
+        <a href="tel:+2349017637013" class="big-phone reveal">+234 901 763 7013</a>
+        <p class="reveal">Call or WhatsApp. I usually reply the same day.</p>
+        <div class="channels reveal">
+          <a href="https://wa.me/2349017637013" target="_blank" rel="noopener" class="btn btn-primary"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a href="tel:+2349017637013" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>Call</a>
+        </div>
+      </div>
+
+      <form id="projectForm" class="reveal" novalidate>
+        <div class="row2">
+          <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Business name<input type="text" name="business" autocomplete="organization"></label>
+        </div>
+        <label>What do you need?
+          <select name="service" required>
+            <option value="" disabled selected>Choose a service</option>
+            <option>Website</option>
+            <option>Web application / platform</option>
+            <option>Mobile app</option>
+            <option>Shopify store</option>
+            <option>Custom software</option>
+            <option>Redesign or maintenance</option>
+          </select>
+        </label>
+        <label>Budget range
+          <select name="budget">
+            <option value="" selected>Prefer to discuss</option>
+            <option>Under ₦300,000</option>
+            <option>₦300,000 – ₦1,000,000</option>
+            <option>₦1,000,000 – ₦3,000,000</option>
+            <option>₦3,000,000+</option>
+          </select>
+        </label>
+        <label>Tell me about the project<textarea name="details" required></textarea></label>
+        <button type="submit" class="btn btn-primary"><svg><use href="#i-wa"/></svg>Send via WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with your message ready to send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="logo-mark">N</span>Nexora</a>
+    <span>© <span id="yr"></span> Amos Praise (Nexora). All rights reserved.</span>
+    <a href="tel:+2349017637013">+234 901 763 7013</a>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="tel:+2349017637013" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>Call</a>
+  <a href="https://wa.me/2349017637013?text=Hi%20Nexora%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-primary"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+<a href="https://wa.me/2349017637013?text=Hi%20Nexora%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+(function(){
+  var WA = '2349017637013';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = window.matchMedia('(max-width: 899px)');
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  var mbar = document.getElementById('mbar');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* nav + mobile bar on scroll */
+  var contact = document.getElementById('contact');
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 20);
+    var r = contact.getBoundingClientRect();
+    var nearContact = r.top < window.innerHeight * 0.6 && r.bottom > 0;
+    var show = mobile.matches && y > window.innerHeight * 0.55 && !nearContact;
+    mbar.classList.toggle('show', show);
+    document.body.style.setProperty('--bar-h', mobile.matches ? '76px' : '0px');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* mobile menu */
+  function setMenu(open){
+    burger.classList.toggle('open', open);
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+  /* active nav link */
+  var links = document.querySelectorAll('.nav-links a');
+  var secs = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  /* reveal */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -30px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){ if (s) navIo.observe(s); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* terminal typing */
+  var term = document.getElementById('term');
+  var lines = [
+    {t:'$ ', c:'t-p', type:'nexora new --client "your-business"', tc:'t-w'},
+    {t:'→ planning scope & timeline', c:'t-m'},
+    {t:'✓ ', c:'t-ok', type:'design approved', tc:'t-w'},
+    {t:'✓ ', c:'t-ok', type:'frontend built — mobile-first', tc:'t-w'},
+    {t:'✓ ', c:'t-ok', type:'backend, auth & payments wired', tc:'t-w'},
+    {t:'✓ ', c:'t-ok', type:'tested on 12 screen sizes', tc:'t-w'},
+    {t:'$ ', c:'t-p', type:'nexora deploy --prod', tc:'t-w'},
+    {t:'🚀 live — your customers can buy now', c:'t-p'}
+  ];
+  function span(cls, txt){ var s = document.createElement('span'); s.className = cls; s.textContent = txt; return s; }
+  if (reduce) {
+    lines.forEach(function(l){
+      var d = document.createElement('div');
+      d.appendChild(span(l.c, l.t));
+      if (l.type) d.appendChild(span(l.tc, l.type));
+      term.appendChild(d);
+    });
+  } else {
+    var caret = span('caret', '');
+    var li = 0;
+    function nextLine(){
+      if (li >= lines.length) {
+        term.lastChild.appendChild(caret);
+        setTimeout(function(){ term.innerHTML = ''; li = 0; nextLine(); }, 5000);
+        return;
+      }
+      var l = lines[li++];
+      var d = document.createElement('div');
+      d.appendChild(span(l.c, l.t));
+      term.appendChild(d);
+      if (!l.type) { d.appendChild(caret); setTimeout(nextLine, 520); return; }
+      var target = span(l.tc, '');
+      d.appendChild(target); d.appendChild(caret);
+      var i = 0;
+      (function type(){
+        if (i <= l.type.length) { target.textContent = l.type.slice(0, i++); setTimeout(type, 24 + Math.random() * 30); }
+        else setTimeout(nextLine, 380);
+      })();
+    }
+    var started = false;
+    var tio = new IntersectionObserver(function(es){
+      if (es[0].isIntersecting && !started) { started = true; setTimeout(nextLine, 500); }
+    });
+    tio.observe(term);
+  }
+
+  /* services swipe dots */
+  var track = document.getElementById('services-track');
+  var cards = track.querySelectorAll('.svc');
+  var dots = document.getElementById('dots');
+  cards.forEach(function(_, i){ var d = document.createElement('i'); if (!i) d.className = 'on'; dots.appendChild(d); });
+  var dotEls = dots.querySelectorAll('i');
+  track.addEventListener('scroll', function(){
+    var w = cards[0].getBoundingClientRect().width + 12;
+    var idx = Math.min(cards.length - 1, Math.round(track.scrollLeft / w));
+    dotEls.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+  }, {passive:true});
+
+  /* card spotlight (desktop pointers only) */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.spot').forEach(function(el){
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* form → WhatsApp */
+  var form = document.getElementById('projectForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = form.elements;
+    var req = ['name','service','details'];
+    var missing = req.filter(function(k){ return !f[k].value.trim(); });
+    req.forEach(function(k){ f[k].classList.toggle('err', missing.indexOf(k) > -1); });
+    if (missing.length) { f[missing[0]].focus(); return; }
+
+    var msg = [
+      "Hi Nexora, I'd like to start a project.",
+      '',
+      'Name: ' + f.name.value.trim(),
+      f.business.value.trim() ? 'Business: ' + f.business.value.trim() : null,
+      'Service: ' + f.service.value,
+      'Budget: ' + (f.budget.value || 'Prefer to discuss'),
+      '',
+      'Details: ' + f.details.value.trim()
+    ].filter(function(l){ return l !== null; }).join('\n');
+
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+  ['name','service','details'].forEach(function(k){
+    form.elements[k].addEventListener('input', function(){ this.classList.remove('err'); });
+  });
+})();
+</script>
+</body>
+</html>
